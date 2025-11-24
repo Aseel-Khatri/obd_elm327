@@ -6,12 +6,11 @@ import 'package:flutter/services.dart';
 
 import 'observers/simple_bloc_observer.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]).then(
-    (value) => BlocOverrides.runZoned(
-      () => runApp(App(repository: Repository())),
-      blocObserver: SimpleBlocObserver(),
-    ),
-  );
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+
+  Bloc.observer = SimpleBlocObserver();
+
+  runApp(App(repository: Repository()));
 }
